@@ -1,0 +1,550 @@
+/* ==========================================================================
+   Noike — page Produit : sections propres à cette page (étapes, fonctionnalités clés).
+   Le reste réutilise les styles de l'accueil. Tout vient de tokens.css.
+   ========================================================================== */
+
+/* ---------- Hero : les trois dimensions ---------- */
+.hero__dims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__dims li {
+  padding: calc(8rem / 16) var(--gap-s);
+  border: 1px solid var(--color-on-dark-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-on-dark-surface);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body-s);
+}
+
+/* ---------- 2. Sept étapes : section sur fond noir ---------- */
+/* Couleurs de la section : toujours sur fond noir (image de fond + voile, réglés plus bas). */
+.etapes {
+  --e-fg: var(--color-white);
+  --e-muted: var(--color-on-dark-muted);
+  --e-faint: var(--color-on-dark-muted);
+  --e-line: var(--color-on-dark-line);
+  --e-border: var(--color-on-dark-line);
+  --e-bg: transparent;   /* ronds sans fond : l'image passe au travers */
+  --e-num: var(--color-on-dark-line);
+  --e-accent: var(--color-accent);
+  --e-chip-bg: var(--color-on-dark-surface);
+  --e-done-bg: var(--color-grey-200);
+  --e-done-fg: var(--color-ink);
+  --e-active: var(--color-grey-200);
+  --e-dim: var(--color-grey-700);
+  --e-dimmer: var(--color-grey-700);
+  --e-glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  --e-glass-line: rgba(255, 255, 255, 0.28);
+  --e-glass-hi: rgba(255, 255, 255, 0.3);
+  --e-glass-shadow: rgba(0, 0, 0, 0.65);
+  background: var(--color-ink);
+  padding-block: var(--section-gap);
+}
+
+
+/* Fond : une image du site, floue et assombrie, fixe derrière la section.
+   clip-path garde l'image à l'intérieur de la section (elle ne déborde pas sur le reste de la page). */
+.etapes {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0);
+
+  /* ===== RÉGLAGES DE L'IMAGE DE FOND (à modifier ici, puis enregistrer et recharger) ===== */
+  --fond-flou: 0.002;    /* flou : 0 = net, plus grand = plus flou (0.04 actuel) */
+  --fond-voile-couleur: 0, 0, 0;   /* couleur du voile (rouge, vert, bleu) : 0, 0, 0 = noir, 255, 255, 255 = blanc */
+  --fond-voile: 0.80;    /* voile noir : 0 = image d'origine, 1 = tout noir (0.7 actuel) */
+}
+
+/* ===== ESSAI : version blanche de la timeline (sous la version noire) =====
+   Mêmes composants, seule la palette change. Verre simple en CSS (pas de WebGL). */
+.etapes--clair {
+  --e-fg: var(--color-ink);
+  --e-muted: var(--color-on-light-muted);
+  --e-faint: var(--color-on-light-muted);
+  --e-line: var(--color-on-light-line);
+  --e-border: var(--color-on-light-line);
+  --e-bg: transparent;
+  --e-num: var(--color-on-light-line);
+  --e-accent: var(--color-accent-strong);
+  --e-chip-bg: var(--color-on-light-surface);
+  --e-done-bg: var(--color-ink);
+  --e-done-fg: var(--color-white);
+  --e-active: var(--color-ink);
+  --e-dim: var(--color-grey-500);
+  --e-dimmer: var(--color-grey-400);
+  --e-glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.42));
+  --e-glass-line: rgba(255, 255, 255, 0.7);
+  --e-glass-hi: rgba(255, 255, 255, 0.9);
+  --e-glass-shadow: rgba(17, 17, 17, 0.35);
+  background: var(--color-bg);
+
+  /* Image de fond de la version blanche : la même que la noire, avec un voile blanc */
+  /* flou : le même réglage que la version noire (--fond-flou de .etapes) */
+  --fond-voile-couleur: 255, 255, 255;
+  --fond-voile: 0.85;
+}
+
+.etapes--clair .etapes__bg {
+  filter: blur(calc(var(--fond-flou) * 1500px));   /* secours sans WebGL : flou + voile blanc ci-dessous */
+}
+
+.etapes--clair .etapes__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--fond-voile-couleur), var(--fond-voile));
+}
+
+.etapes--clair.has-stage-glass .etapes__bg::after {
+  display: none;   /* le verre WebGL applique déjà le voile */
+}
+
+.etapes__img {
+  display: none;   /* sert seulement de source d'image pour le verre (js/glass.js) */
+}
+
+.etapes__bg {
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  background: url("../assets/img/mec-diffuse-prisme.jpg") center / cover no-repeat;
+  filter: blur(calc(var(--fond-flou) * 1500px)) brightness(calc(1 - var(--fond-voile)));   /* secours sans WebGL : mêmes réglages */
+  pointer-events: none;
+}
+
+/* Verre liquide actif (WebGL) : le canvas dessine lui-même le fond flou et le bloc de verre */
+.etapes.has-stage-glass .etapes__bg {
+  inset: 0;
+  background: none;
+  filter: none;
+}
+
+.etapes__glass {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.js-anim .etapes.has-stage-glass .panel__body::before {
+  display: none;
+}
+
+.etapes .display,
+.panel__title,
+.panel__body dd {
+  color: var(--e-fg);
+  transition: color 1s ease;
+}
+
+.etapes .dims2__lead,
+.panel__chips li,
+.panel__body dt,
+.panel__num,
+.rail__line {
+  transition: color 1s ease, background-color 1s ease, border-color 1s ease;
+}
+
+.etapes .dims2__lead { color: var(--e-muted); }
+
+/* ---------- Sept étapes : section épinglée, le contenu se remplace au scroll ---------- */
+.fcles {
+  padding-block: var(--section-gap) 0;
+}
+
+/* Par défaut (mobile, sans JavaScript, « animations réduites ») : les sept étapes se lisent à la suite */
+.rail {
+  display: none;
+}
+
+.panels {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel {
+  display: grid;
+  gap: var(--gap-m);
+  padding-block: var(--gap-xl);
+  border-top: 1px solid var(--e-border);
+}
+
+.panels .panel:last-child {
+  border-bottom: 1px solid var(--e-border);
+}
+
+.panel__num {
+  margin-bottom: var(--gap-xs);
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  color: var(--e-accent);
+}
+
+.panel__title {
+  font-size: var(--fs-h2-sub);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+.panel__body {
+  display: grid;
+  gap: var(--gap-m);
+  margin: 0;
+}
+
+.panel__body > div {
+  display: grid;
+  gap: var(--gap-xs);
+}
+
+.panel__body dt {
+  color: var(--e-faint);
+}
+
+.panel__body dd {
+  margin: 0;
+  max-width: 38rem;
+}
+
+.panel__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel__chips li {
+  padding: calc(6rem / 16) calc(14rem / 16);
+  border: 1px solid var(--e-border);
+  border-radius: var(--radius-pill);
+  background: var(--e-chip-bg);
+  font-size: var(--fs-body-s);
+  color: var(--e-muted);
+}
+
+/* Écran large, avec JavaScript : la scène reste épinglée, la rail se remplit, le contenu change sur place */
+@media (min-width: 53.8125rem) {
+  .js-anim .timeline {
+    --steps: 7;
+    height: calc(100vh + var(--steps) * 55vh);
+  }
+
+  .js-anim .timeline__stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-content: center;
+    gap: var(--gap-2xl);
+    min-height: 100vh;
+  }
+
+  /* La rail : un trait, sept pastilles, le trait se remplit avec le scroll (--fill de 0 à 1) */
+  .js-anim .rail {
+    position: relative;
+    display: block;
+  }
+
+  .rail__line {
+    position: absolute;
+    top: calc(20rem / 16);
+    left: calc(100% / 14);
+    right: calc(100% / 14);
+    height: 1px;
+    border-radius: 1px;
+    background: var(--e-line);
+    /* trait interrompu autour de chaque rond (30 px de chaque côté de leur centre) */
+    -webkit-mask-image: repeating-linear-gradient(90deg, transparent 0 calc(30rem / 16), #000 calc(30rem / 16) calc(100% / 6 - 30rem / 16), transparent calc(100% / 6 - 30rem / 16) calc(100% / 6));
+    mask-image: repeating-linear-gradient(90deg, transparent 0 calc(30rem / 16), #000 calc(30rem / 16) calc(100% / 6 - 30rem / 16), transparent calc(100% / 6 - 30rem / 16) calc(100% / 6));
+  }
+
+  .rail__fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: var(--e-active);
+    transform: scaleX(var(--fill, 0));
+    transform-origin: left;
+  }
+
+  .rail__list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rail__btn {
+    display: grid;
+    justify-items: center;
+    gap: var(--gap-s);
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--e-dim);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .rail__dot {
+    display: grid;
+    place-items: center;
+    width: calc(40rem / 16);
+    height: calc(40rem / 16);
+    border: 1px solid var(--e-line);
+    border-radius: 50%;
+    background: var(--e-bg);
+    color: var(--e-dimmer);
+    transition: background var(--duration-slow) var(--ease-out), color var(--duration-slow) var(--ease-out),
+      border-color var(--duration-slow) var(--ease-out), scale var(--duration-slow) var(--ease-out),
+      box-shadow var(--duration-slow) var(--ease-out);
+  }
+
+  .rail__name {
+    max-width: 9em;
+    min-height: calc(2em * var(--lh-snug));   /* deux lignes réservées : la rail ne change jamais de hauteur */
+    font-size: var(--fs-body-s);
+    line-height: var(--lh-snug);
+    text-align: center;
+    transition: color 1s ease;
+  }
+
+  /* À gauche de l'actif (faites) : claires. À droite (à venir) : baissées. Le contraste fait lire la progression. */
+  .rail__btn.is-done {
+    color: var(--e-done-bg);
+  }
+
+  .rail__btn.is-done .rail__dot {
+    border-color: var(--e-done-bg);
+    background: var(--e-bg);   /* pas de rond plein : bordure seule (le fond masque le trait derrière) */
+    color: var(--e-done-bg);
+  }
+
+  /* Étape en cours : rond plein, mêmes couleurs que le reste de la timeline */
+  .rail__btn.is-active .rail__dot {
+    background: var(--e-done-bg);
+    color: var(--e-done-fg);
+  }
+
+  .rail__btn.is-active .rail__dot {
+    scale: 1.18;
+    box-shadow: 0 0 0 calc(6rem / 16) rgba(116, 140, 188, 0.28);
+  }
+
+  .rail__btn.is-active .rail__name {
+    color: var(--e-active);
+    font-weight: var(--fw-semibold);
+  }
+
+  .rail__btn:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+    border-radius: var(--radius-panel);
+  }
+
+  /* Les panneaux se superposent, rien ne bouge : le contenu se remplace sur place.
+     Sortie et entrée se chevauchent : l'ancien contenu s'efface dans le même ordre qu'il est arrivé,
+     pendant que le nouveau commence déjà. Entrée : le titre passe du flou au net mot à mot (comme le H1 du hero),
+     le reste apparaît en fondu, décalé les uns des autres. */
+  .js-anim .panels {
+    min-height: calc(380rem / 16);
+  }
+
+  .js-anim .panels .panel {
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-content: stretch;   /* la ligne occupe toute la zone : chiffre et titre sont à la même hauteur à chaque étape */
+    align-items: center;
+    gap: var(--gap-xl);
+    padding-block: 0;
+    border: 0;
+    pointer-events: none;
+  }
+
+  .js-anim .panels .panel.is-active {
+    pointer-events: auto;
+  }
+
+  .js-anim .panel__title .w {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(14px);
+    transition: opacity 450ms ease calc(var(--i) * 50ms), filter 450ms ease calc(var(--i) * 50ms);
+  }
+
+  .js-anim .panel.is-active .panel__title .w {
+    opacity: 1;
+    filter: blur(0);
+    transition: opacity 800ms var(--ease-out) calc(200ms + var(--i) * 80ms),
+      filter 800ms var(--ease-out) calc(200ms + var(--i) * 80ms);
+  }
+
+  /* Gros chiffre : le 0 reste en place, seul le second chiffre change (fondu léger) */
+  .js-anim .panels .panel:not(:first-child) .panel__zero {
+    visibility: hidden;   /* un seul 0 : sinon les copies translucides superposées s'additionnent */
+  }
+
+  .js-anim .panel__digit {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(6px);
+    transition: opacity 400ms ease, filter 400ms ease;
+  }
+
+  .js-anim .panel.is-active .panel__digit {
+    opacity: 1;
+    filter: blur(0);
+    transition: opacity 700ms var(--ease-out) 200ms, filter 700ms var(--ease-out) 200ms;
+  }
+
+  /* Textes : un balayage de lumière de gauche à droite les révèle, ligne après ligne ; il se rejoue à l'envers à la sortie */
+  .js-anim .panel__body > div {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 33.3%, transparent 66.6%);
+    mask-image: linear-gradient(90deg, #000 0, #000 33.3%, transparent 66.6%);
+    -webkit-mask-size: 300% 100%;
+    mask-size: 300% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    transition: -webkit-mask-position 500ms ease calc(var(--k, 0) * 90ms), mask-position 500ms ease calc(var(--k, 0) * 90ms);
+  }
+
+  .js-anim .panel.is-active .panel__body > div {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    transition: -webkit-mask-position 1100ms var(--ease-out) calc(350ms + var(--k, 0) * 180ms),
+      mask-position 1100ms var(--ease-out) calc(350ms + var(--k, 0) * 180ms);
+  }
+
+  .js-anim .panel__body > div:nth-child(2) { --k: 1; }
+  .js-anim .panel__body > div:nth-child(3) { --k: 2; }
+
+  .js-anim .panel__num {
+    margin-bottom: var(--gap-xs);
+    margin-left: -0.02em;   /* aligne le dessin du « 0 » sur celui de la première lettre du titre */
+    font-family: var(--font-text);
+    font-size: clamp(5rem, 11vw, calc(168rem / 16));
+    font-weight: var(--fw-semibold);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--e-num);
+  }
+
+  .js-anim .panel__title {
+    font-size: var(--fs-h2);
+  }
+
+  /* Bloc en verre derrière les trois entrées : même recette que les cartes de la home (dégradé à 160°, bordure claire,
+     flou + saturation, reflet en haut, grande ombre douce), en version sombre. Il apparaît avec l'étape affichée. */
+  .js-anim .panel__body {
+    position: relative;
+    isolation: isolate;
+    gap: var(--gap-s);
+    padding: var(--gap-l);
+  }
+
+  .js-anim .panel__body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--e-glass-line);
+    border-radius: calc(var(--radius-image) + var(--gap-xs));
+    background: var(--e-glass-bg);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow:
+      inset 0 1px 0 var(--e-glass-hi),
+      0 30px 60px -24px var(--e-glass-shadow);
+    opacity: 0;
+    transition: opacity 600ms ease;
+    pointer-events: none;
+  }
+
+  .js-anim .panel.is-active .panel__body::before {
+    opacity: 1;
+  }
+
+  .js-anim .panel__body > div {
+    grid-template-columns: calc(130rem / 16) minmax(0, 1fr);
+    gap: var(--gap-m);
+    align-items: baseline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .etapes * {
+    transition: none !important;
+  }
+}
+
+/* ---------- 3. Fonctionnalités clés ---------- */
+.fcles__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-m);
+}
+
+.fcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-s);
+  padding: var(--gap-l);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-image);
+  background: var(--color-white);
+}
+
+.fcard__img {
+  order: 3;
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+  border-radius: var(--radius-panel);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.fcard__num {
+  color: var(--color-accent-strong);
+}
+
+.fcard__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.015em;
+}
+
+.fcard__text {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 70rem) {
+  .fcles__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 53.75rem) {
+  .fcles__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

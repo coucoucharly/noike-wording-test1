@@ -1,0 +1,116 @@
+/* V2 alternative : « Levez le voile » devient le hero, la navbar flotte par-dessus.
+   Tout est limité à body.v2 : l'original (index.html) n'est pas touché. */
+
+/* ---------- Navbar blanche, collée en haut, pleine largeur ---------- */
+.v2 .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+/* La barre garde la largeur et les marges du reste du site (.container) */
+.v2 .site-header__bar {
+  min-height: calc(72rem / 16);
+}
+
+.v2 .logo,
+.v2 .nav__link {
+  color: var(--color-ink);
+}
+
+.v2 .nav-toggle {
+  border-color: var(--color-border);
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.v2 .site-header :focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (max-width: 53.75rem) {
+  .v2 .nav {
+    top: 100%;
+    left: 0;
+    right: 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    border-radius: 0;
+    background: var(--color-white);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+  }
+
+  .v2 .nav__link {
+    border-bottom-color: var(--color-border);
+  }
+}
+
+/* ---------- Hero : « Levez le voile » en plein écran, épinglé dès le chargement ---------- */
+.v2 .voile {
+  --voile-h: 100vh;
+}
+
+@supports (height: 100svh) {
+  .v2 .voile {
+    --voile-h: 100svh;
+  }
+}
+
+.v2 .voile__sticky > .container {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+
+.v2 .voile__card {
+  min-height: var(--voile-h);
+  border-radius: 0;
+}
+
+.v2 .voile__title .w {
+  display: inline-block;
+  animation: focus-in 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 80ms + 150ms);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v2 .voile {
+    height: calc(var(--voile-h) + 160vh);
+  }
+
+  .v2 .voile__sticky {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* Mobile : le hero reste épinglé aussi */
+@media (max-width: 56.1875rem) {
+  .v2 .voile__layer,
+  .v2 .voile__glass {
+    height: 100%;
+  }
+
+  .v2 .voile__card::after {
+    background: linear-gradient(180deg, rgba(10, 12, 18, 0) 0, rgba(10, 12, 18, 0) 35%, rgba(10, 12, 18, 0.92) 78%);
+  }
+
+  .v2 .voile__content {
+    padding-top: 0;
+  }
+}
+
+/* ---------- Ancien hero, placé plus bas : pas d'animation au chargement (le H2 flou → net est géré comme les autres titres) ---------- */
+.v2 .hero--mid .hero__text,
+.v2 .hero--mid .hero__actions,
+.v2 .hero--mid .hero__note {
+  animation: none;
+}
