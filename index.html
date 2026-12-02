@@ -627,6 +627,7 @@
 #tarifs tbody th{text-align:left;color:var(--ink);font-weight:500}
 #tarifs thead th{border-top:0;font-weight:600;color:var(--ink);font-size:15px}
 #tarifs tr.px-group th{font:600 12px "SUSE",sans-serif;color:var(--muted);text-transform:none;padding-top:18px;background:transparent}
+#tarifs .px-old{color:var(--muted);margin-right:4px;font-size:13px}
 #tarifs .px-y{color:var(--ok);font-weight:700}
 #tarifs .px-n{color:#b5b5b5}
 @media(max-width:1060px){#tarifs .px-plans{grid-template-columns:repeat(2,minmax(0,1fr))}#tarifs .px-plans .px-who{min-height:0}}
@@ -694,9 +695,9 @@ function render(){
   const Y='<span class="px-y" aria-label="inclus">✓</span>',N='<span class="px-n" aria-label="non inclus">—</span>';
   const rows=[
    ['g','Prix et volumes'],
-   ['Prix',...P.map(p=>p.m===0?'0 €':(per==='m'?eur(p.m)+' par mois':eur(p.a)+' par an'))],
-   ['Profils inclus',...P.map(p=>p.m===0?'2, une fois':(per==='m'?p.nm+' par mois':p.na+' par an'))],
-   ['Prix par profil',...P.map(p=>p.m===0?'Gratuit':'environ '+eur(per==='m'?p.m/p.nm:p.a/p.na,2))],
+   ['Prix',...P.map(p=>p.m===0?'0 €':(per==='m'?eur(p.m)+' par mois':`<s class="px-old">${eur(p.m*12)}</s> ${eur(p.a)} par an`))],
+   ['Profils inclus',...P.map(p=>p.m===0?'2, une fois':(per==='m'?p.nm+' par mois':`<s class="px-old">${p.nm*12}</s> ${p.na} par an`))],
+   ['Prix par profil',...P.map(p=>p.m===0?'Gratuit':(per==='m'?'environ '+eur(p.m/p.nm,2):`<s class="px-old">${eur(p.m/p.nm,2)}</s> ${eur(p.a/p.na,2)}`))],
    ['Recruteurs inclus',...P.map(p=>String(p.rec))],
    ['Report des profils non utilisés',N,Y,Y,Y],
    ['g','Connaître la personne'],
