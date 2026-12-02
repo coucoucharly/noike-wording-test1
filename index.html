@@ -681,7 +681,7 @@ const P=[
  {name:'Entreprise',who:'Pour les cabinets et les équipes RH à gros volume, qui présentent les profils sous leur propre marque.',m:249,a:2490,nm:40,na:600,naOld:480,rec:5,cta:'Choisir Entreprise',
   all:'Tout le Pro, plus :',feats:['<b>Marque blanche :</b> les profils à vos couleurs','<b>Rôles fins :</b> décider qui voit quoi dans l’équipe','<b>Accompagnement :</b> former vos recruteurs au démarrage']}
 ];
-const eur=(v,d=0)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})+' €';
+const eur=(v,d=0)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/\s/g,' ')+' €';
 let per='m';
 function render(){
   document.getElementById('pxPlans').innerHTML=P.map(p=>{
