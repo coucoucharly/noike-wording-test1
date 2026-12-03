@@ -255,7 +255,7 @@ function calc(){
   document.getElementById('pxTotal').innerHTML=b.total===0?'0 €':eur(Math.round(b.total))+` <small>${u}</small>`;
   let perTxt=b.total===0?'Vos 2 profils offerts suffisent pour commencer.':(eng==='a'?`soit environ ${eur(b.total/12)} par mois`:'sans engagement, résiliable en un clic')+(n?`, ${eur(b.total/n,2)} par candidat évalué`:'');
   if(eng==='a'&&b.i>0){const p=P[b.i],mo=(p.m*12+Math.max(0,n-p.nm*12)*SUPP[p.name][0]+b.recx*180)/12,save=Math.round(mo*12-b.total);
-    if(save>0)perTxt=`soit environ ${eur(b.total/12)} par mois <span class="px-was">(au lieu de <s>${eur(Math.round(mo))} par mois</s> sans engagement)</span>`+(n?`, ${eur(b.total/n,2)} par candidat évalué`:'')+`<span class="px-save">${eur(save)} d’économie par an avec l’annuel</span>`;}
+    if(save>0)perTxt=`soit environ ${eur(b.total/12)} par mois <span class="px-was">(au lieu de ${eur(Math.round(mo))} par mois sans engagement)</span>`+(n?`, ${eur(b.total/n,2)} par candidat évalué`:'')+`<span class="px-save">${eur(save)} d’économie par an avec l’annuel</span>`;}
   document.getElementById('pxPer').innerHTML=perTxt;
   const L=[];
   if(b.i===0){L.push([eng==='a'?'2 profils offerts à l’inscription':'2 profils offerts le premier mois',eng==='a'?'0 €':'−20 €']);if(b.extra)L.push([`${b.extra} profil${b.extra>1?'s':''} à l’unité × 10 €`,eur(b.extra*10)]);}
