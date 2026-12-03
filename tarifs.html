@@ -73,7 +73,7 @@
 #tarifs .px-old{color:var(--muted);margin-right:4px;font-size:13px}
 #tarifs .px-y{color:var(--ok);font-weight:700}
 #tarifs .px-n{color:#b5b5b5}
-#tarifs .px-sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(17,17,17,.25);margin-bottom:36px}
+#tarifs .px-sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(17,17,17,.25);margin-top:40px}
 #tarifs .px-sim-in{padding:28px}
 #tarifs .px-sim-in h3{font-size:22px}
 #tarifs .px-sim-in .px-lead{color:var(--muted);font-size:15px;margin:4px 0 22px}
@@ -113,34 +113,6 @@
         <h2 id="t-tarifs">Tarifs</h2>
         <p>Chaque formule inclut des profils candidats complets. Les profils non utilisés sont reportés tant que l'abonnement est actif, et le mensuel est sans engagement.</p>
       </div>
-      <section class="px-sim" aria-labelledby="t-sim">
-        <div class="px-sim-in">
-          <h3 id="t-sim">Trouvez la formule qui vous coûte le moins</h3>
-          <p class="px-lead">Dites-nous comment vous recrutez, on calcule pour vous.</p>
-          <div class="px-field">
-            <label class="px-l" for="pxCand"><span id="pxCandLab">Candidats évalués par an</span> <output id="pxCandOut" for="pxCand"></output></label>
-            <input type="range" id="pxCand" min="0" max="800" step="10" value="70">
-            <div class="px-ticks" id="pxTicks"></div>
-          </div>
-          <div class="px-field">
-            <span class="px-l">Recruteurs qui utiliseront Noike</span>
-            <div class="px-step"><button type="button" id="pxRecM" aria-label="Un recruteur de moins">−</button><span id="pxRecOut" aria-live="polite">1</span><button type="button" id="pxRecP" aria-label="Un recruteur de plus">+</button></div>
-          </div>
-          <div class="px-field" style="margin-bottom:0">
-            <span class="px-l">Engagement</span>
-            <div class="px-chips" id="pxEng">
-              <button type="button" class="px-chip" data-e="a" aria-pressed="true">À l'année</button>
-              <button type="button" class="px-chip" data-e="m" aria-pressed="false">Au mois, sans engagement</button>
-            </div>
-          </div>
-        </div>
-        <div class="px-out" aria-live="polite">
-          <div><div class="px-lab">Notre recommandation</div><div class="px-reco" id="pxReco"></div></div>
-          <div><div class="px-big" id="pxTotal"></div><div class="px-per" id="pxPer"></div></div>
-          <ul class="px-lines" id="pxLines"></ul>
-          <a class="px-go" id="pxGo" href="#">Commencer avec 2 profils offerts</a>
-        </div>
-      </section>
       <div class="px-bar">
         <div class="px-tabs" role="tablist" aria-label="Grille tarifaire">
           <button class="px-tab" role="tab" id="pxt-form" aria-controls="pxp-form" aria-selected="true">Formules</button>
@@ -171,6 +143,34 @@
       <div role="tabpanel" id="pxp-comp" aria-labelledby="pxt-comp" hidden>
         <div class="px-scroll"><table id="pxTable"></table></div>
       </div>
+      <section class="px-sim" aria-labelledby="t-sim">
+        <div class="px-sim-in">
+          <h3 id="t-sim">Trouvez la formule qui vous coûte le moins</h3>
+          <p class="px-lead">Dites-nous comment vous recrutez, on calcule pour vous.</p>
+          <div class="px-field">
+            <label class="px-l" for="pxCand"><span id="pxCandLab">Candidats évalués par an</span> <output id="pxCandOut" for="pxCand"></output></label>
+            <input type="range" id="pxCand" min="0" max="800" step="10" value="70">
+            <div class="px-ticks" id="pxTicks"></div>
+          </div>
+          <div class="px-field">
+            <span class="px-l">Recruteurs qui utiliseront Noike</span>
+            <div class="px-step"><button type="button" id="pxRecM" aria-label="Un recruteur de moins">−</button><span id="pxRecOut" aria-live="polite">1</span><button type="button" id="pxRecP" aria-label="Un recruteur de plus">+</button></div>
+          </div>
+          <div class="px-field" style="margin-bottom:0">
+            <span class="px-l">Engagement</span>
+            <div class="px-chips" id="pxEng">
+              <button type="button" class="px-chip" data-e="a" aria-pressed="true">À l'année</button>
+              <button type="button" class="px-chip" data-e="m" aria-pressed="false">Au mois, sans engagement</button>
+            </div>
+          </div>
+        </div>
+        <div class="px-out" aria-live="polite">
+          <div><div class="px-lab">Notre recommandation</div><div class="px-reco" id="pxReco"></div></div>
+          <div><div class="px-big" id="pxTotal"></div><div class="px-per" id="pxPer"></div></div>
+          <ul class="px-lines" id="pxLines"></ul>
+          <a class="px-go" id="pxGo" href="#">Commencer avec 2 profils offerts</a>
+        </div>
+      </section>
     </div>
     <script>
 {
