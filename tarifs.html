@@ -103,6 +103,7 @@
 #tarifs .px-alts{font-size:13px;color:rgba(255,255,255,.72)}
 #tarifs .px-alts .px-why{color:rgba(255,255,255,.5)}
 #tarifs .px-out .px-go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px "Instrument Sans",sans-serif;text-decoration:none;background:#fff;color:#111}
+#tarifs .px-was{color:rgba(255,255,255,.6);font-size:14px}#tarifs .px-was s{text-decoration-thickness:1.5px}#tarifs .px-save{display:table;margin-top:10px;background:#dff5e7;color:#16603f;font:600 13px "SUSE",sans-serif;padding:5px 11px;border-radius:999px}
 @media(max-width:860px){#tarifs .px-sim{grid-template-columns:1fr}}
 @media(max-width:1060px){#tarifs .px-plans{grid-template-columns:repeat(2,minmax(0,1fr))}#tarifs .px-plans .px-who{min-height:0}}
 @media(max-width:760px){#tarifs .px-units{grid-template-columns:1fr}}
@@ -252,7 +253,10 @@ function calc(){
   const b=opts[0],name=P[b.i].name;
   document.getElementById('pxReco').textContent=b.i===0?'Free':name+(eng==='a'?', à l’année':', au mois');
   document.getElementById('pxTotal').innerHTML=b.total===0?'0 €':eur(Math.round(b.total))+` <small>${u}</small>`;
-  document.getElementById('pxPer').textContent=b.total===0?'Vos 2 profils offerts suffisent pour commencer.':(eng==='a'?`soit environ ${eur(b.total/12)} par mois`:'sans engagement, résiliable en un clic')+(n?`, ${eur(b.total/n,2)} par candidat évalué`:'');
+  let perTxt=b.total===0?'Vos 2 profils offerts suffisent pour commencer.':(eng==='a'?`soit environ ${eur(b.total/12)} par mois`:'sans engagement, résiliable en un clic')+(n?`, ${eur(b.total/n,2)} par candidat évalué`:'');
+  if(eng==='a'&&b.i>0){const p=P[b.i],mo=(p.m*12+Math.max(0,n-p.nm*12)*SUPP[p.name][0]+b.recx*180)/12,save=Math.round(mo*12-b.total);
+    if(save>0)perTxt=`soit environ ${eur(b.total/12)} par mois <span class="px-was">(au lieu de <s>${eur(Math.round(mo))} par mois</s> sans engagement)</span>`+(n?`, ${eur(b.total/n,2)} par candidat évalué`:'')+`<span class="px-save">${eur(save)} d’économie par an avec l’annuel</span>`;}
+  document.getElementById('pxPer').innerHTML=perTxt;
   const L=[];
   if(b.i===0){L.push([eng==='a'?'2 profils offerts à l’inscription':'2 profils offerts le premier mois',eng==='a'?'0 €':'−20 €']);if(b.extra)L.push([`${b.extra} profil${b.extra>1?'s':''} à l’unité × 10 €`,eur(b.extra*10)]);}
   else{L.push([`Abonnement ${name} ${eng==='a'?'annuel':'mensuel'}, ${b.inc} profils inclus`,eur(b.sub)]);
