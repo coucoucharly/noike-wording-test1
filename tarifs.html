@@ -73,6 +73,37 @@
 #tarifs .px-old{color:var(--muted);margin-right:4px;font-size:13px}
 #tarifs .px-y{color:var(--ok);font-weight:700}
 #tarifs .px-n{color:#b5b5b5}
+#tarifs .px-sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(17,17,17,.25);margin-bottom:36px}
+#tarifs .px-sim-in{padding:28px}
+#tarifs .px-sim-in h3{font-size:22px}
+#tarifs .px-sim-in .px-lead{color:var(--muted);font-size:15px;margin:4px 0 22px}
+#tarifs .px-field{margin-bottom:22px}
+#tarifs .px-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;color:var(--ink);margin-bottom:8px}
+#tarifs .px-l output{font:600 22px/1 "SUSE",sans-serif;color:var(--accent-strong);white-space:nowrap}
+#tarifs .px-l output small{font:400 13px "Instrument Sans",sans-serif;color:var(--muted)}
+#tarifs input[type=range]{width:100%;accent-color:var(--ink);height:28px;margin:0}
+#tarifs .px-ticks{display:flex;justify-content:space-between;font:12px "SUSE",sans-serif;color:var(--muted)}
+#tarifs .px-step{display:flex;align-items:center;gap:10px}
+#tarifs .px-step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+#tarifs .px-step span{font:600 22px "SUSE",sans-serif;min-width:2ch;text-align:center;color:var(--ink)}
+#tarifs .px-chips{display:flex;flex-wrap:wrap;gap:8px}
+#tarifs .px-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font:15px "Instrument Sans",sans-serif;color:var(--text);text-align:left}
+#tarifs .px-chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#tarifs .px-chip small{font-size:12px;opacity:.7}
+#tarifs .px-step button:focus-visible,#tarifs .px-chip:focus-visible,#tarifs .px-out a:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+#tarifs .px-out{background:#1f1d1e;color:#fff;padding:28px;display:flex;flex-direction:column;gap:16px}
+#tarifs .px-out .px-lab{font:13px "SUSE",sans-serif;color:rgba(255,255,255,.7)}
+#tarifs .px-reco{font-size:clamp(24px,2.6vw,30px);font-weight:600;line-height:1.15;color:#fff}
+#tarifs .px-big{font:600 clamp(40px,5vw,56px)/1 "SUSE",sans-serif;letter-spacing:-.02em}
+#tarifs .px-big small{font-size:18px;font-weight:400;color:rgba(255,255,255,.7);letter-spacing:0}
+#tarifs .px-per{color:rgba(255,255,255,.82);font-size:15px;margin-top:6px}
+#tarifs .px-lines,#tarifs .px-alts{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.16);display:grid;gap:6px;font-size:14px}
+#tarifs .px-lines li,#tarifs .px-alts li{display:flex;justify-content:space-between;gap:12px}
+#tarifs .px-lines b,#tarifs .px-alts b{font-weight:600;white-space:nowrap}
+#tarifs .px-alts{font-size:13px;color:rgba(255,255,255,.72)}
+#tarifs .px-alts .px-why{color:rgba(255,255,255,.5)}
+#tarifs .px-out .px-go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px "Instrument Sans",sans-serif;text-decoration:none;background:#fff;color:#111}
+@media(max-width:860px){#tarifs .px-sim{grid-template-columns:1fr}}
 @media(max-width:1060px){#tarifs .px-plans{grid-template-columns:repeat(2,minmax(0,1fr))}#tarifs .px-plans .px-who{min-height:0}}
 @media(max-width:760px){#tarifs .px-units{grid-template-columns:1fr}}
 @media(max-width:600px){#tarifs .px-plans{grid-template-columns:1fr}#tarifs .px-tab{padding:0 12px;font-size:14px}}
@@ -82,6 +113,39 @@
         <h2 id="t-tarifs">Tarifs</h2>
         <p>Chaque formule inclut des profils candidats complets. Les profils non utilisés sont reportés tant que l'abonnement est actif, et le mensuel est sans engagement.</p>
       </div>
+      <section class="px-sim" aria-labelledby="t-sim">
+        <div class="px-sim-in">
+          <h3 id="t-sim">Trouvez la formule qui vous coûte le moins</h3>
+          <p class="px-lead">Dites-nous comment vous recrutez, on calcule pour vous.</p>
+          <div class="px-field">
+            <label class="px-l" for="pxCand">Candidats évalués par mois <output id="pxCandOut" for="pxCand"></output></label>
+            <input type="range" id="pxCand" min="0" max="80" step="1" value="6">
+            <div class="px-ticks"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
+          </div>
+          <div class="px-field">
+            <span class="px-l">Recruteurs qui utilisent Noike</span>
+            <div class="px-step"><button type="button" id="pxRecM" aria-label="Un recruteur de moins">−</button><span id="pxRecOut" aria-live="polite">1</span><button type="button" id="pxRecP" aria-label="Un recruteur de plus">+</button></div>
+          </div>
+          <div class="px-field">
+            <span class="px-l">Ce dont vous avez besoin en plus du profil</span>
+            <div class="px-chips" id="pxNeeds"></div>
+          </div>
+          <div class="px-field" style="margin-bottom:0">
+            <span class="px-l">Engagement</span>
+            <div class="px-chips" id="pxEng">
+              <button type="button" class="px-chip" data-e="any" aria-pressed="true">Le moins cher, même à l'année</button>
+              <button type="button" class="px-chip" data-e="m" aria-pressed="false">Sans engagement, au mois</button>
+            </div>
+          </div>
+        </div>
+        <div class="px-out" aria-live="polite">
+          <div><div class="px-lab">Notre recommandation</div><div class="px-reco" id="pxReco"></div></div>
+          <div><div class="px-big" id="pxTotal"></div><div class="px-per" id="pxPer"></div></div>
+          <ul class="px-lines" id="pxLines"></ul>
+          <ul class="px-alts" id="pxAlts"></ul>
+          <a class="px-go" id="pxGo" href="#">Commencer avec 2 profils offerts</a>
+        </div>
+      </section>
       <div class="px-bar">
         <div class="px-tabs" role="tablist" aria-label="Grille tarifaire">
           <button class="px-tab" role="tab" id="pxt-form" aria-controls="pxp-form" aria-selected="true">Formules</button>
@@ -169,6 +233,55 @@ const tabs=[...document.querySelectorAll('#tarifs .px-tab')];
 function sel(i,f){tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});document.getElementById('pxSeg').style.visibility=i===1?'hidden':'visible';if(f)tabs[i].focus()}
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')sel((i+1)%tabs.length,1);if(e.key==='ArrowLeft')sel((i+tabs.length-1)%tabs.length,1)})});
 render();
+/* Calculateur */
+const SUPP={Free:[10,10],Starter:[8.82,6.63],Pro:[8.37,5.81],Entreprise:[7.01,4.37]};
+const NEEDS=[
+ {k:'grille',l:'Grille d’entretien',lvl:1},
+ {k:'suivi',l:'Suivre mes recrutements',s:'kanban, vivier, lien de candidature',lvl:1},
+ {k:'comp',l:'Comparer les candidats au poste',lvl:2},
+ {k:'client',l:'Présenter des candidats à un client',lvl:2},
+ {k:'marque',l:'Marque blanche ou exports',lvl:3},
+ {k:'roles',l:'Rôles fins dans l’équipe',lvl:3}];
+const on=new Set();let rec=1,eng='any';
+const nd=document.getElementById('pxNeeds');
+nd.innerHTML=NEEDS.map(n=>`<button type="button" class="px-chip" data-k="${n.k}" aria-pressed="false">${n.l}${n.s?` <small>${n.s}</small>`:''}</button>`).join('');
+nd.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{on.has(b.dataset.k)?on.delete(b.dataset.k):on.add(b.dataset.k);b.setAttribute('aria-pressed',String(on.has(b.dataset.k)));calc()}));
+document.querySelectorAll('#pxEng button').forEach(b=>b.addEventListener('click',()=>{eng=b.dataset.e;document.querySelectorAll('#pxEng button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));calc()}));
+document.getElementById('pxRecM').addEventListener('click',()=>{rec=Math.max(1,rec-1);calc()});
+document.getElementById('pxRecP').addEventListener('click',()=>{rec=Math.min(20,rec+1);calc()});
+const cand=document.getElementById('pxCand');cand.addEventListener('input',calc);
+function cost(i,period,n){ // n = profils par an
+  const p=P[i];
+  if(i===0){ if(rec>1) return null; const extra=Math.max(0,n-2); return {i,period:'m',sub:0,extra,pu:10,recx:0,total:extra*10}; }
+  const inc=period==='m'?p.nm*12:p.na, sub=period==='m'?p.m*12:p.a, pu=SUPP[p.name][period==='m'?0:1];
+  const extra=Math.max(0,n-inc), recx=Math.max(0,rec-p.rec);
+  return {i,period,sub,extra,pu,recx,inc,total:sub+extra*pu+recx*15*12};
+}
+const lbl=o=>P[o.i].name+(o.i===0?'':(o.period==='m'?', au mois':', à l’année'));
+function calc(){
+  const pm=+cand.value,n=pm*12;
+  document.getElementById('pxCandOut').innerHTML=`${pm} <small>soit ${n} par an</small>`;
+  document.getElementById('pxRecOut').textContent=rec;
+  const min=Math.max(0,...NEEDS.filter(x=>on.has(x.k)).map(x=>x.lvl));
+  let opts=[];
+  P.forEach((p,i)=>{ if(i<min) return; ['m','a'].forEach(per=>{ if(i===0&&per==='a')return; if(eng==='m'&&per==='a')return; const c=cost(i,per,n); if(c) opts.push(c); }); });
+  opts.sort((a,b)=>a.total-b.total||a.i-b.i);
+  const b=opts[0];
+  document.getElementById('pxReco').textContent=lbl(b);
+  document.getElementById('pxTotal').innerHTML=b.total===0?'0 €':eur(Math.round(b.total))+' <small>par an</small>';
+  document.getElementById('pxPer').textContent=b.total===0?'Vos 2 profils offerts suffisent pour commencer.':`soit environ ${eur(b.total/12)} par mois`+(n?` et ${eur(b.total/n,2)} par candidat évalué`:'');
+  const L=[];
+  if(b.i===0){L.push(['2 profils offerts à l’inscription','0 €']);if(b.extra)L.push([`${b.extra} profils à l’unité × 10 €`,eur(b.extra*10)]);}
+  else{L.push([`Abonnement ${P[b.i].name} ${b.period==='m'?'(12 mois)':'annuel'}, ${b.inc} profils`,eur(b.sub)]);
+    if(b.extra)L.push([`${b.extra} profils supp. × ${eur(b.pu,2)}`,eur(Math.round(b.extra*b.pu))]);
+    if(b.recx)L.push([`${b.recx} recruteur${b.recx>1?'s':''} supp. × 15 € × 12 mois`,eur(b.recx*180)]);
+    if(b.inc>n)L.push([`Profils non utilisés, reportés`,String(b.inc-n)]);}
+  document.getElementById('pxLines').innerHTML=L.map(([a,v])=>`<li><span>${a}</span><b>${v}</b></li>`).join('');
+  const why=[];if(min>0)why.push(`Free${min>1?', Starter':''}${min>2?', Pro':''} exclu${min>1?'s':''} par vos besoins`);if(rec>1&&min===0)why.push('Free exclu : un seul recruteur');
+  document.getElementById('pxAlts').innerHTML='<li><span>Les autres options, sur un an</span></li>'+opts.slice(1,5).map(o=>`<li><span>${lbl(o)}</span><b>+${eur(Math.round(o.total-b.total))}</b></li>`).join('')+(why.length?`<li class="px-why"><span>${why.join(' · ')}</span></li>`:'');
+  document.getElementById('pxGo').textContent=b.i===0?'Commencer avec 2 profils offerts':'Choisir '+P[b.i].name;
+}
+calc();
 }
     </script>
   </section>
