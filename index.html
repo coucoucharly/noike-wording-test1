@@ -698,7 +698,7 @@ function render(){
    ['Prix',...P.map(p=>p.m===0?'0 €':(per==='m'?eur(p.m)+' par mois':`<s class="px-old">${eur(p.m*12)}</s> ${eur(p.a)} par an`))],
    ['Profils inclus',...P.map(p=>p.m===0?'2, une fois':(per==='m'?p.nm+' par mois':`<s class="px-old">${p.nm*12}</s> ${p.na} par an`))],
    ['Prix par profil',...P.map(p=>p.m===0?'Gratuit':(per==='m'?'environ '+eur(p.m/p.nm,2):`<s class="px-old">${eur(p.m/p.nm,2)}</s> ${eur(p.a/p.na,2)}`))],
-   ['Prix par profil supp.',...[['10','10'],['8,82','6,63'],['8,37','5,81'],['7,01','3,98']].map(([m,a])=>m==='—'?'—':(per==='m'||m===a?m+' €':`<s class="px-old">${m} €</s> ${a} €`))],
+   ['Prix par profil supp.',...[['10','10'],['8,82','6,63'],['8,37','5,81'],['7,01','4,37']].map(([m,a])=>m==='—'?'—':(per==='m'||m===a?m+' €':`<s class="px-old">${m} €</s> ${a} €`))],
    ['Recruteurs inclus',...P.map(p=>String(p.rec))],
    ['Report des profils non utilisés',N,Y,Y,Y],
    ['g','Connaître la personne'],
