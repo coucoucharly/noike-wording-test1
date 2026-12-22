@@ -356,11 +356,10 @@
       </div>
 
       <div class="tx-bar">
-        <div class="tx-pills" role="tablist" aria-label="Grille tarifaire">
+        <div class="tx-pills" role="tablist" aria-label="Grille tarifaire" hidden style="display:none">
           <button class="tx-pill" role="tab" type="button" id="tx-t-form" aria-controls="tx-p-form" aria-selected="true">Formules</button>
-          <button class="tx-pill" role="tab" type="button" id="tx-t-unit" aria-controls="tx-p-unit" aria-selected="false" tabindex="-1">Poste à l'unité</button>
         </div>
-        <div class="tx-pills tx-period" role="group" aria-label="Période de facturation">
+        <div class="tx-pills tx-period" style="margin-left:auto" role="group" aria-label="Période de facturation">
           <button class="tx-pill" type="button" data-period="m" aria-pressed="true">Mensuel</button>
           <button class="tx-pill" type="button" data-period="a" aria-pressed="false">Annuel<small class="tx-pill__note">2 mois offerts + postes en plus</small></button>
         </div>
@@ -555,37 +554,6 @@
           </div>
         </div>
 
-      </div>
-
-      <div class="tx-panel" role="tabpanel" id="tx-p-unit" data-no-period aria-labelledby="tx-t-unit">
-        <p class="tx-intro">Pour recruter une fois de temps en temps, sans abonnement, ou pour ouvrir un poste de plus que votre formule. Chaque poste comprend l’évaluation de tous ses candidats : les 3 tests, le profil complet et son rapport d’analyse, la carte partageable et la grille d’entretien.</p>
-        <div class="tx-units">
-          <article class="tx-plan">
-            <h3 class="tx-plan__name">1 poste offert</h3>
-            <p class="tx-plan__who">Pour découvrir Noike sur un vrai recrutement</p>
-            <p class="tx-price"><span class="tx-price__n">0 €</span></p>
-            <p class="tx-sub">Sans carte bancaire</p>
-            <ul class="tx-list"><li>2 candidats évalués, une seule fois</li><li>Profil complet et rapport d’analyse</li></ul>
-            <a class="btn btn--outline" href="#">Commencer gratuitement</a>
-          </article>
-          <article class="tx-plan tx-plan--pro">
-            <h3 class="tx-plan__name">Poste à l’unité</h3>
-            <p class="tx-plan__who">Un recrutement, sans abonnement</p>
-            <p class="tx-price"><span class="tx-price__n">249 €</span> <span class="tx-price__per">le poste</span></p>
-            <p class="tx-sub">Ouvert jusqu’à 6 mois, candidats illimités</p>
-            <ul class="tx-list"><li>Les fonctions du Starter : candidature directe, vivier, kanban, grille d’entretien</li><li>Déduits si vous passez à un abonnement dans le mois</li></ul>
-            <a class="btn btn--outline" href="#">Ouvrir un poste</a>
-          </article>
-          <article class="tx-plan">
-            <h3 class="tx-plan__name">Recruteur supplémentaire</h3>
-            <p class="tx-plan__who">Un collègue de plus dans l'équipe</p>
-            <p class="tx-price"><span class="tx-price__n">15 €</span> <span class="tx-price__per">par mois</span></p>
-            <p class="tx-sub">Sur toutes les formules payantes</p>
-            <ul class="tx-list"><li>Accès à tous vos profils et postes</li><li>Sans engagement, retiré quand vous voulez</li></ul>
-            <a class="btn btn--outline" href="#">Ajouter un recruteur</a>
-          </article>
-        </div>
-        <p class="tx-box">Un poste, un recrutement : ses attentes se figent dès le premier candidat évalué, pour que les comparaisons restent justes. Pour un autre profil, dupliquez le poste en un clic. Un candidat évalué sans poste reçoit toujours son profil, et le vôtre se débloque dès que vous le rattachez à un poste.</p>
       </div>
     </div>
   </section>
